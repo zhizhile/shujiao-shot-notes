@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["changes", "openingMoves"],
+  "properties": {
+    "changes": {"type": "array", "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["section", "title", "fromPrevious", "leadIn", "speech", "shoot", "coverage"],
+      "properties": {
+        "section": {"type": "integer"},
+        "title": {"type": "string"},
+        "fromPrevious": {"type": "string"},
+        "leadIn": {"type": "string"},
+        "speech": {"type": "string"},
+        "shoot": {"type": "string"},
+        "coverage": {"type": "array", "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pointId", "excerpt", "action", "effect"],
+          "properties": {"pointId": {"type": "integer"}, "excerpt": {"type": "string"},
+            "action": {"type": "string", "enum": ["adapt", "cite"]}, "effect": {"type": "string"}}
+        }}
+      }
+    }},
+    "openingMoves": {"type": "array", "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["startLineId", "endLineId", "purpose", "speech"],
+      "properties": {
+        "startLineId": {"type": "integer"}, "endLineId": {"type": "integer"},
+        "purpose": {"type": "string"}, "speech": {"type": "string"}
+      }
+    }}
+  }
+}

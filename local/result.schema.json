@@ -1,0 +1,87 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["shots", "lines", "screenCaptionIds", "hook", "observations", "subtitles", "effects"],
+  "properties": {
+    "screenCaptionIds": {"type": "array", "items": {"type": "integer"}},
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["start", "evidence", "size", "title", "reason"],
+        "properties": {
+          "start": {"type": "number"},
+          "evidence": {"type": "number"},
+          "size": {"type": "string", "enum": ["远景", "全景", "中景", "近景", "特写", "待确认"]},
+          "title": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["start", "end", "text", "confidence"],
+        "properties": {
+          "start": {"type": "number"},
+          "end": {"type": "number"},
+          "text": {"type": "string"},
+          "confidence": {"type": "string", "enum": ["clear", "uncertain"]}
+        }
+      }
+    },
+    "hook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "type", "text", "why"],
+      "properties": {
+        "start": {"type": "number"},
+        "end": {"type": "number"},
+        "type": {"type": "string"},
+        "text": {"type": "string"},
+        "why": {"type": "string"}
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["start", "end", "title", "detail"],
+        "properties": {
+          "start": {"type": "number"},
+          "end": {"type": "number"},
+          "title": {"type": "string"},
+          "detail": {"type": "string"}
+        }
+      }
+    },
+    "subtitles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["time", "text"],
+        "properties": {
+          "time": {"type": "number"},
+          "text": {"type": "string"}
+        }
+      }
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["time", "type"],
+        "properties": {
+          "time": {"type": "number"},
+          "type": {"type": "string"}
+        }
+      }
+    }
+  }
+}

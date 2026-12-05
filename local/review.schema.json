@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["segments", "points", "pacing", "hook", "cta", "copyMarks", "title", "cover", "visualShots", "subtitleStyles", "delivery", "comments", "reuse"],
+  "properties": {
+    "segments": {"type": "array", "items": {"$ref": "#/$defs/span"}},
+    "points": {"type": "array", "items": {"$ref": "#/$defs/span"}},
+    "pacing": {"type": "array", "items": {"$ref": "#/$defs/span"}},
+    "hook": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ids", "type", "detail"],
+      "properties": {
+        "ids": {"type": "array", "items": {"type": "integer"}},
+        "type": {"type": "string", "enum": ["悬念提问", "视觉冲击", "痛点场景", "反差对比", "结果前置", "利益承诺", "其他", ""]},
+        "detail": {"type": "string"}
+      }
+    },
+    "cta": {"$ref": "#/$defs/quote"},
+    "copyMarks": {"type": "array", "items": {"$ref": "#/$defs/quote"}},
+    "title": {
+      "type": "object", "additionalProperties": false,
+      "required": ["keywords", "detail"],
+      "properties": {"keywords": {"type": "array", "items": {"type": "string"}}, "detail": {"type": "string"}}
+    },
+    "cover": {
+      "type": "object", "additionalProperties": false,
+      "required": ["text", "palette", "typography", "composition"],
+      "properties": {"text": {"type": "string"}, "palette": {"type": "string"}, "typography": {"type": "string"}, "composition": {"type": "string"}}
+    },
+    "visualShots": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["shot", "composition", "movement", "material"],
+        "properties": {"shot": {"type": "integer"}, "composition": {"type": "string"}, "movement": {"type": "string"}, "material": {"type": "string"}}
+      }
+    },
+    "subtitleStyles": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["sample", "detail"],
+        "properties": {"sample": {"type": "integer"}, "detail": {"type": "string"}}
+      }
+    },
+    "delivery": {"type": "string"},
+    "comments": {"type": "string"},
+    "reuse": {"type": "array", "items": {"$ref": "#/$defs/span"}}
+  },
+  "$defs": {
+    "span": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start", "end", "title", "detail"],
+      "properties": {"start": {"type": "number"}, "end": {"type": "number"}, "title": {"type": "string"}, "detail": {"type": "string"}}
+    },
+    "quote": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ids", "type", "detail"],
+      "properties": {"ids": {"type": "array", "items": {"type": "integer"}}, "type": {"type": "string"}, "detail": {"type": "string"}}
+    }
+  }
+}

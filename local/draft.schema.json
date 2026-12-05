@@ -1,0 +1,72 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["mode", "approach", "decision", "text", "reference", "question", "outline", "minutes", "openingMoves", "sections"],
+  "properties": {
+    "mode": {"type": "string", "enum": ["draft", "need_material", "reply"]},
+    "approach": {"type": "string", "enum": ["original", "faithful"]},
+    "decision": {"type": ["object", "null"], "additionalProperties": false,
+      "required": ["pointIds", "reason", "options"],
+      "properties": {
+        "pointIds": {"type": "array", "items": {"type": "integer"}},
+        "reason": {"type": "string"},
+        "options": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+          "required": ["action", "label"], "properties": {
+            "action": {"type": "string", "enum": ["adapt", "cite", "reference"]},
+            "label": {"type": "string"}
+          }
+        }}
+      }
+    },
+    "text": {"type": "string"},
+    "reference": {"type": "string"},
+    "question": {"type": "string"},
+    "outline": {"type": "array", "items": {"type": "string"}},
+    "minutes": {"type": "number"},
+    "openingMoves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["startLineId", "endLineId", "purpose", "speech"],
+        "properties": {
+          "startLineId": {"type": "integer"},
+          "endLineId": {"type": "integer"},
+          "purpose": {"type": "string"},
+          "speech": {"type": "string"}
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "sourceIds", "learned", "shoot", "fromPrevious", "leadIn", "speech", "coverage"],
+        "properties": {
+          "title": {"type": "string"},
+          "sourceIds": {"type": "array", "items": {"type": "integer"}},
+          "learned": {"type": "string"},
+          "shoot": {"type": "string"},
+          "fromPrevious": {"type": "string"},
+          "leadIn": {"type": "string"},
+          "speech": {"type": "string"},
+          "coverage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["pointId", "excerpt", "action", "effect"],
+              "properties": {
+                "pointId": {"type": "integer"},
+                "excerpt": {"type": "string"},
+                "action": {"type": "string", "enum": ["adapt", "cite"]},
+                "effect": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

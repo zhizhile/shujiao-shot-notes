@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["direction", "angle", "origin", "series", "hook", "hookReason", "structure", "structureName", "core", "usefulWindows", "trust", "contentType", "broll", "subtitleStrategy", "coverStyles", "rhythm", "reuse", "limits"],
+  "properties": {
+    "direction": {"type": "string"},
+    "angle": {"type": "string"},
+    "origin": {"type": "string"},
+    "series": {"type": "string"},
+    "hook": {"type": "string", "enum": ["痛点提问", "反常识", "靶子反驳", "数字清单", "悬念/秘密", "故事/经历", "场景代入", "其他", "待确认"]},
+    "hookReason": {"type": "string"},
+    "structure": {"type": "string", "enum": ["问题-反常识-拆解", "对比-举例-提炼", "靶子-自证-金句", "情绪四步", "其他", "待确认"]},
+    "structureName": {"type": "string"},
+    "core": {"type": "string"},
+    "usefulWindows": {"type": "array", "items": {"$ref": "#/$defs/span"}},
+    "trust": {
+      "type": "object", "additionalProperties": false,
+      "required": ["style", "memory", "anchors"],
+      "properties": {
+        "style": {"type": "string", "enum": ["老师型", "朋友型", "吐槽型", "其他", "待确认"]},
+        "memory": {"type": "string"},
+        "anchors": {"type": "array", "items": {"$ref": "#/$defs/span"}}
+      }
+    },
+    "contentType": {"type": "string", "enum": ["干货", "人设", "互动", "混合", "待确认"]},
+    "broll": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["shot", "type"],
+        "properties": {
+          "shot": {"type": "integer"},
+          "type": {"type": "string", "enum": ["实拍", "截图", "数据", "演示", "表情包", "图解", "其他视频片段"]}
+        }
+      }
+    },
+    "subtitleStrategy": {"type": "string", "enum": ["全字幕", "关键词花字", "主字幕＋花字", "无字幕", "待确认"]},
+    "coverStyles": {"type": "array", "items": {"type": "string", "enum": ["纯色背景", "人物特写", "大字标题", "截图拼接", "其他"]}},
+    "rhythm": {"type": "array", "items": {"$ref": "#/$defs/span"}},
+    "reuse": {"type": "array", "items": {"$ref": "#/$defs/span"}},
+    "limits": {"type": "string"}
+  },
+  "$defs": {
+    "span": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start", "end", "title", "detail"],
+      "properties": {"start": {"type": "number"}, "end": {"type": "number"}, "title": {"type": "string"}, "detail": {"type": "string"}}
+    }
+  }
+}

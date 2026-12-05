@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["checkedPointIds", "problems"],
+  "properties": {
+    "checkedPointIds": {"type": "array", "items": {"type": "integer"}},
+    "problems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pointId", "section", "reason"],
+        "properties": {
+          "pointId": {"type": "integer"},
+          "section": {"type": "integer"},
+          "reason": {"type": "string"}
+        }
+      }
+    }
+  }
+}
